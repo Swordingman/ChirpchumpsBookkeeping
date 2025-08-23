@@ -41,6 +41,21 @@
 - **Application Layer**: 包含应用的业务逻辑。`Services` 封装核心功能，`Providers` (Riverpod) 负责状态管理和依赖注入。
 - **Presentation Layer**: 用户界面层，由 Flutter Widgets 构成，负责展示数据和响应用户输入。
 
+## 📷 页面展示 (Screenshots)
+
+### **首页**
+<img width="337" height="755" alt="dashboard" src="https://github.com/user-attachments/assets/fa29decb-ac04-40b9-b0d2-f03d92a4e11c" />
+
+### **添加/编辑页面**
+<img width="337" height="755" alt="add-edit" src="https://github.com/user-attachments/assets/abe1a590-d97d-4c47-b0b7-c1b3dc0b767f" />
+
+### **分类页面**
+<img width="337" height="755" alt="category" src="https://github.com/user-attachments/assets/640dba25-2fce-4038-9515-45fd2b87777b" />
+
+### **报表页面**
+<img width="337" height="755" alt="report" src="https://github.com/user-attachments/assets/d13caa48-cbbb-41d3-b444-93480f2013c1" />
+
+
 ## 🛠️ 技术栈与工具 (Tech Stack & Tools)
 
 - **框架 (Framework)**: [Flutter](https://flutter.dev/)
