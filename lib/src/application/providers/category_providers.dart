@@ -4,6 +4,7 @@ import '../../data/repositories/category_repository.dart';
 import '../../application/services/category_service.dart';
 import '../../domain/models/category.dart';
 import '../../data/datasources/local/database_provider.dart';
+import 'transaction_providers.dart';
 
 final categoryRepositoryProvider = Provider<CategoryRepository>((ref) {
   final database = ref.watch(databaseProvider);
@@ -14,8 +15,10 @@ final categoryRepositoryProvider = Provider<CategoryRepository>((ref) {
   );
 });
 
-final categoryServiceProvider = Provider<CategoryService>((ref) {
-  return CategoryService(ref.watch(categoryRepositoryProvider));
+final categoryServiceProvider = Provider.autoDispose<CategoryService>((ref) {
+  final categoryRepo = ref.watch(categoryRepositoryProvider);
+  final transactionRepo = ref.watch(transactionRepositoryProvider);
+  return CategoryService(categoryRepo, transactionRepo);
 });
 
 final categoryListProvider = FutureProvider<List<Category>>((ref) {

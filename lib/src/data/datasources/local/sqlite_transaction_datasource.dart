@@ -4,7 +4,7 @@ import '../../../domain/models/transaction.dart' as model;
 import '../../repositories/category_repository.dart';
 import '../../../domain/models/category.dart';
 
-// 实现具体的数据库操作
+// 交易
 class SQLiteTransactionDataSource implements TransactionRepository {
   // 使用一个私有变量来持有数据库实例
   final Database _db;
@@ -47,8 +47,20 @@ class SQLiteTransactionDataSource implements TransactionRepository {
       whereArgs: [transaction.id],
     );
   }
+
+    @override
+  Future<bool> isCategoryInUse(int categoryId) async {
+    final result = await _db.query(
+      'transactions',
+      where: 'categoryId = ?',
+      whereArgs: [categoryId],
+      limit: 1,
+    );
+    return result.isNotEmpty;
+  }
 }
 
+// 分类
 class SQLiteCategoryDataSource implements CategoryRepository {
   final Database _db;
   SQLiteCategoryDataSource(this._db);

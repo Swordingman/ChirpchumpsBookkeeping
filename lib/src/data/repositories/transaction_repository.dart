@@ -6,4 +6,5 @@ abstract class TransactionRepository {
   Future<void> updateTransaction(Transaction transaction);
   Future<void> deleteTransaction(int id);
   Future<List<Transaction>> getAllTransactions();
+  Future<bool> isCategoryInUse(int categoryId);
 }

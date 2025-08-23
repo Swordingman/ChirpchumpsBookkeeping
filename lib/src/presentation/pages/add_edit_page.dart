@@ -119,7 +119,7 @@ class _AddEditPageState extends ConsumerState<AddEditPage> {
                     _selectedCategoryId = null; // 如果当前类别不在列表中，重置选择
                   }
                   return DropdownButtonFormField<int>(
-                    value: _selectedCategoryId,
+                    initialValue: _selectedCategoryId,
                     decoration: const InputDecoration(labelText: '分类'),
                     items: categories.map((Category category) {
                       return DropdownMenuItem<int>(
